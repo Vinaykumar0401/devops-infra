@@ -1,28 +1,3 @@
-data "aws_ami" "ubuntu_2404" {
-  most_recent = true
-  owners      = ["099720109477"]
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "architecture"
-    values = ["x86_64"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
-
-  filter {
-    name   = "root-device-type"
-    values = ["ebs"]
-  }
-}
-
 resource "aws_security_group" "this" {
   name        = "${var.name_prefix}-ec2-sg"
   description = "Security group for private EC2 instances"
@@ -87,7 +62,7 @@ resource "aws_iam_instance_profile" "this" {
 resource "aws_instance" "this" {
   for_each = { for server in var.servers : server.name => server }
 
-  ami                         = try(each.value.ami_id, null) != null ? each.value.ami_id : data.aws_ami.ubuntu_2404.id
+  ami                         = try(each.value.ami_id, null) != null ? each.value.ami_id : var.ami_id
   instance_type               = each.value.instance_type
   subnet_id                   = try(each.value.subnet_type, "private") == "public" ? var.public_subnet_ids[coalesce(try(each.value.subnet_index, null), 0)] : var.private_subnet_ids[coalesce(try(each.value.subnet_index, null), 0)]
   vpc_security_group_ids      = [aws_security_group.this.id]
@@ -109,6 +84,11 @@ resource "aws_instance" "this" {
   }
 
   lifecycle {
+    precondition {
+      condition = try(each.value.ami_id, null) != null || var.ami_id != null
+      error_message = "Set ami_id in ec2_servers or set ec2_ami_id to an Ubuntu AMI ID for ap-south-1."
+    }
+
     precondition {
       condition = (
         try(each.value.subnet_type, "private") == "public"

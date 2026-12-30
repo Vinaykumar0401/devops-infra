@@ -22,6 +22,7 @@ module "ec2" {
   public_subnet_ids   = [module.vpc.public_subnet_id]
   servers             = var.ec2_servers
   key_name            = var.ec2_key_name
+  ami_id              = var.ec2_ami_id
   ssh_ingress_cidrs   = var.ec2_ssh_ingress_cidrs
   root_volume_size    = var.ec2_root_volume_size
 

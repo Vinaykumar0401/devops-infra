@@ -56,7 +56,7 @@ variable "servers" {
 }
 
 variable "ami_id" {
-  description = "Optional AMI ID. When null, the latest Ubuntu 24.04 AMI is used."
+  description = "Optional default AMI ID used when a server does not specify ami_id."
   type        = string
   default     = null
 }

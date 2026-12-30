@@ -115,6 +115,12 @@ variable "ec2_key_name" {
   default     = null
 }
 
+variable "ec2_ami_id" {
+  description = "Ubuntu AMI ID for ap-south-1."
+  type        = string
+  default     = "ami-0a1056a704e3bdaee"
+}
+
 variable "ec2_ssh_ingress_cidrs" {
   description = "CIDR ranges allowed to connect to EC2 port 22"
   type        = list(string)
