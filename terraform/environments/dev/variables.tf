@@ -63,18 +63,21 @@ variable "ec2_servers" {
       name             = "jenkins-master"
       instance_type    = "t3.medium"
       root_volume_size = 30
+      subnet_type      = "private"
       subnet_index     = 0
     },
     {
       name             = "jenkins-build-node"
       instance_type    = "t3.large"
       root_volume_size = 100
+      subnet_type      = "private"
       subnet_index     = 0
     },
     {
       name             = "sonarqube-server"
       instance_type    = "t3.large"
       root_volume_size = 50
+      subnet_type      = "private"
       subnet_index     = 0
     },
     {
